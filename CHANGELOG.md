@@ -1,8 +1,36 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/activity` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.2-alpha - 2026-12-11
+
+### Added
+
+- `VerbRule` and `Source`: what the journal trusts of a verb — recorded by the server only, the default of every verb,
+  or by an authenticated client too —, the bounds `min` and `max` of its quantity, and, for a `measure` whose readings
+  only go up, the `maxStep` a reading may rise by. `Verbs` takes rules beside patterns, finds the most specific with
+  `ruleFor()`, reads them from plain values in `of()` and writes them back with `toArray()`.
+- `Exception\RefusedActivity`: a gesture its verb's rule refuses, before it is written.
+- `Contract\OutOfPlay` and `OutOfPlayMembers`: the members who take no part in the game — staff, test accounts,
+  robots —, named or answered by the application.
+- `Log\ActivityLog::highestQuantity()`, implemented by `InMemoryActivityLog`: the highest quantity of the matching
+  activities not cancelled, the last reading of a measure.
+- `Appended::$inPlay`: whether the entry's member is in play.
+
+### Changed
+
+- `Journal::record()` takes the `Source` of the gesture, `Server` by default, and checks it and the quantity against
+  the verb's rule; a client records only the verbs a rule entrusts it with.
+- `Journal` and `Projector` take an `OutOfPlay`: the gestures of a member out of play are recorded, but no observer is
+  told of them and no projection is handed them.
+- `Log\ActivityLog` has a new method, `highestQuantity()`: a journal of the application's own implements it.
+- `Verbs` keeps a pattern declared twice once.
+- The documentation: the page on recording ends with a newline, and the lines of the French page on projections fit
+  in 120 columns.
 
 ## 0.1.1-alpha - 2026-11-14
 
@@ -15,8 +43,8 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ### Added
 
-- `Contract\ResumableObserver`: an observer that keeps a checkpoint, handed again, through `resume()`, an entry recorded or
-  cancelled again under its key, which it takes up if it has not processed it.
+- `Contract\ResumableObserver`: an observer that keeps a checkpoint, handed again, through `resume()`, an entry recorded
+  or cancelled again under its key, which it takes up if it has not processed it.
 - `Projector::behind()`: whether a projection's checkpoint is before a position.
 
 ## 0.1.0-alpha - 2026-11-11
