@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=df1971c2b1f19c1f6fcbbc51a82fc88e4af62f2b2dcd8b66471b1122d3d5b237 -->
+<!-- phil-dev source-sha256=3530ddcba2bb923a97979c8347bcf784d2fb275391f81b588b92917392fb08ae -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,31 @@
 Tous les changements notables de `tilttek/activity` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2027-01-01
+
+### Ajouté
+
+- `Projection\ReplayedProjection` : une projection avertie quand la relecture d'une reconstruction est finie.
+- `Contract\ProjectionLock`, que `Projector` prend pour chaque projection : deux exécutions au même moment n'appliquent
+  plus deux fois les mêmes entrées. Un rattrapage qui trouve une autre exécution en cours n'applique rien, et celle-ci
+  reprend ses entrées. `Projection\NoProjectionLock`, par défaut, ne retient personne.
+
+### Modifié
+
+- La documentation dit quoi faire des gestes encore en file quand un membre est effacé, et de celui qu'on renvoie et dont
+  ce membre était l'objet, et d'effacer le journal avant ce qui en a été dérivé.
+
+### Corrigé
+
+- `Projector::rebuild()` à partir d'une date ne saute plus les entrées que la projection n'avait pas encore vues : une
+  annulation en attente, ou une ancienne activité écrite en retard, datée d'avant cette date était perdue alors que le
+  retard affichait 0. Si vous avez reconstruit une projection à partir d'une date alors qu'elle était en retard,
+  reconstruisez-la une fois en entier.
+- Le moment d'une activité et les bornes d'un `Filter` sont gardés à la seconde, comme en base : le journal en mémoire
+  donnait d'autres totaux quand ils avaient une fraction.
+- `LiveProjections` essaie chaque projection avant de laisser passer le premier échec : une projection toujours en échec
+  retenait toutes les suivantes.
 
 ## 0.1.3-alpha - 2026-12-29
 
